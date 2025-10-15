@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile</title>
+    <style>
+        /* 🌿 Base styling */
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #f8f9fb, #e8edf3);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* 🪪 Profile card */
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2rem 3rem;
+            width: 320px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 👤 Profile image */
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #4a90e2;
+        }
+
+        /* 📝 Text styling */
+        h2 {
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+            color: #222;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #555;
+            margin: 0.3rem 0;
+        }
+
+        /* ⏳ Status messages */
+        #status {
+            text-align: center;
+            font-size: 1rem;
+            color: #666;
+            padding: 1rem;
+        }
+
+        .error {
+            color: #e74c3c;
+        }
+
+        /* ✨ Loading animation */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4a90e2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 1rem auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="status">
+        <div class="spinner"></div>
+        <p>Loading user profile...</p>
+    </div>
+
+    <div class="card" id="profile" style="display: none;">
+       
+        <h2 id="name"></h2>
+        <p id="email"></p>
+    </div>
+
+    <script>
+        const url = "https://jsonplaceholder.typicode.com/users/1";
+        const statusDiv = document.getElementById("status");
+        const profileDiv = document.getElementById("profile");
+        const nameSpan = document.getElementById("name");
+        const emailSpan = document.getElementById("email");
+
+        fetch(url)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                nameSpan.textContent = data.name;
+                emailSpan.textContent = data.email;
+                statusDiv.style.display = "none";
+                profileDiv.style.display = "block";
+            })
+            .catch((error) => {
+                statusDiv.innerHTML = `<p class="error">⚠️ Error loading user data: ${error.message}</p>`;
+            });
+    </script>
+</body>
+
+</html>
